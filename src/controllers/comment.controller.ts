@@ -68,7 +68,7 @@ export const addCommentOnPost = async (req: Request, res: Response) => {
 
         // Format response
         const formattedComment = {
-            id: newComment._id.toString(),
+            id: (newComment._id as any).toString(),
             text: newComment.text,
             mediaUrl: newComment.mediaUrl || "",
             user: {
@@ -174,7 +174,7 @@ export const replyComment = async (req: Request, res: Response) => {
 
         // Format response
         const formattedComment = {
-            id: newComment._id.toString(),
+            id: (newComment._id as any).toString(),
             text: newComment.text,
             mediaUrl: newComment.mediaUrl || "",
             user: {
